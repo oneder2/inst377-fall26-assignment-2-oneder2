@@ -2,12 +2,16 @@
 annyang.setLanguage('en-US')
 
 const commands = {
-    'Hello': () => { alert('Hello world!'); },
+    'Hello': () => {
+        alert('Hello world!'); 
+    },
+
     'Change the color to *color': (color) => {
         const target = color.trim().toLowerCase();
         console.log(`Change the color to ${target}`); 
         document.body.style.backgroundColor = target
     },
+
     'Navigate to *page': (page) => {
         const target = page.trim().toLowerCase();
         console.log(`Navigate to ${target}`); 
