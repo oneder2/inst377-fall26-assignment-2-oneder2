@@ -7,12 +7,12 @@ function format(date) {
     return `${year}-${month}-${day}`
 }
 
-async function getStocksAggregates() {
+async function getStocksAggregates(span) {
     var stocksTicker = document.getElementById("ticker").value.trim().toUpperCase();
     
     var today = new Date();
     var target_date = new Date(today);
-    target_date.setDate(today.getDate() - 30);
+    target_date.setDate(today.getDate() - span);
     
     var from = format(target_date);
     var to = format(today);
@@ -34,9 +34,9 @@ async function getStocksAggregates() {
     return target;
 }
 
-async function drawGraph(){
-    const stockData = await getStocksAggregates();
-
+async function drawGraph(span = document.forms["stockForm"]["choice"].value){
+    const stockData = await getStocksAggregates(span);
+    
     // New trick: here stock just like "for i in range(10)", the i, iterrated element.
     // We process the results, process them my same method, just like the map()
     // in python when we do LeetCode problems.
@@ -45,7 +45,12 @@ async function drawGraph(){
     );
 
     const closingPrices = stockData.results.map(stock => stock.c);
-
+    
+    const existingChart = Chart.getChart("stockChart")
+    if (existingChart) {
+        existingChart.destroy();
+    }
+    
     new Chart(
         document.getElementById("stockChart"),
         {
@@ -66,3 +71,6 @@ async function drawGraph(){
     );
 }
 
+async function audioCommandDraw(){
+    drawGraph()
+}
