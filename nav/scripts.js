@@ -19,9 +19,15 @@ const commands = {
     },
 
     'Lookup *stock': (stock) => {
-        const target = stock.trim().toLowerCase();
+        const target = stock.trim().toUpperCase();
         console.log(`Lookup the stock: ${target}`); 
         drawGraph(30);
+    },
+
+    'Load Dog Breed *name': (name) => {
+        const target = name.trim().toLowerCase();
+        console.log(`Looking breed: ${target}`); 
+        showDogInfo(getIdByName(name));
     }
 };
 

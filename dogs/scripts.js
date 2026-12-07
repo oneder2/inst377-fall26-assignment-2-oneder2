@@ -22,7 +22,50 @@ async function getDogUrl(){
     return data["message"];
 }
 
+async function listDogBreeds(){
+    const res = await fetch("https://dogapi.dog/api/v2/breeds?page%5Bnumber%5D=1&page%5Bsize%5D=10&filter%5Bhas_images%5D=1");
+    const data = await res.json();
+    const breeds = data["data"].slice(0, 10);
 
+    const breed_container = document.getElementById("breeds");
+
+    for (const breed of breeds){
+        const button = document.createElement("button");
+
+        button.textContent = breed.attributes.name;
+        button.className = "breed_button";
+        button.role = "button";
+        button.id = breed["id"];
+        button.addEventListener("click", async () => {
+            console.log(breed["id"]);
+            showDogInfo(breed["id"]);
+        });
+        breed_container.appendChild(button);
+    }
+}
+
+async function showDogInfo(dog_id){
+    const res = await fetch(`https://dogapi.dog/api/v2/breeds/${dog_id}`);
+    const data = await res.json();
+    const detail = data["data"];
+    
+    document.getElementById("name").textContent = detail["attributes"]["name"];
+    document.getElementById("description").textContent = detail["attributes"]["description"];
+    document.getElementById("min_life").textContent = detail["attributes"]["life"]["min"];
+    document.getElementById("max_life").textContent = detail["attributes"]["life"]["max"];
+}
+
+async function getIdByName(name){
+    const res = await fetch("https://dogapi.dog/api/v2/breeds?page%5Bnumber%5D=1&page%5Bsize%5D=10&filter%5Bhas_images%5D=1");
+    const data = await res.json();
+    const breeds = data["data"];
+
+    for (const breed of breeds){
+        if (breed.attributes.name == name){
+            return breed.id;
+        }
+    }
+}
 
 const swiper = new Swiper('.swiper', {
   // Optional parameters
@@ -47,3 +90,4 @@ const swiper = new Swiper('.swiper', {
 });
 
 loadRandomDogImages();
+listDogBreeds();
