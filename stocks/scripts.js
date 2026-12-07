@@ -50,7 +50,7 @@ async function drawGraph(span = document.forms["stockForm"]["choice"].value){
     if (existingChart) {
         existingChart.destroy();
     }
-    
+
     new Chart(
         document.getElementById("stockChart"),
         {
@@ -71,6 +71,34 @@ async function drawGraph(span = document.forms["stockForm"]["choice"].value){
     );
 }
 
-async function audioCommandDraw(){
-    drawGraph()
+
+async function topFiveOnReddit(){
+    const url = "https://apewisdom.io/api/v1.0/filter/all-stocks/page/1";
+    const res = await fetch(url);
+    const target = await res.json()
+    var table = document.getElementById("redditRank");
+    
+    for (const result of target["results"].slice(0, 5)){
+        console.log(result);
+        const tr = document.createElement("tr");
+
+        const td_ticker = document.createElement("td");
+        const link = document.createElement("a");
+        link.textContent = result.ticker;
+        link.href = `https://finance.yahoo.com/quote/${result.ticker}`
+        td_ticker.appendChild(link);
+        tr.appendChild(td_ticker);
+        
+        const td_comment_count = document.createElement("td");
+        td_comment_count.textContent = result.mentions;
+        tr.appendChild(td_comment_count);
+
+        const td_sentiment = document.createElement("td");
+        td_sentiment.textContent = result.bullish > 1;
+        tr.appendChild(td_sentiment);
+
+        table.appendChild(tr)
+    }
 }
+
+topFiveOnReddit()
