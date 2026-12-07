@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Home Page</title>
+        <link rel="stylesheet" type="text/css" href="home/styles.css">
+        <link rel="stylesheet" type="text/css" href="nav/styles.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/annyang/2.6.1/annyang.min.js"></script>
+        <script src="/nav/scripts.js" type="module"></script>
+        <script src="/home/scripts.js"></script>
+    </head>
+
+    
+    <body style="background-color: bisque;">
+        
+        <div type="bounding">
+            <h1>Home Page</h1>
+        </div>
+
+        <ul type="nav">
+            <li type="navOption">
+                <a class="navlink" href="home.html">Home</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="dogs.html">Dogs</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="stocks.html">Stocks</a>
+            </li>
+        </ul>
+
+        <h2>Today's quote:</h2>
+
+        <h1 id="quote">Loading quote...</h1>
+
+        <button class="button-28" role="button" onclick="window.location = 'stocks.html'">Stocks</button>
+
+        <button class="button-28" role="button" onclick="window.location = 'dogs.html'">Dogs</button>
+
+        <div type="bounding">
+            <p>This is a footer, let it be some phycologistic: The more u know, the less u fear.</p>
+            <button onclick="annyang.start();">turn on audio</button>
+            <button onclick="annyang.abort();">turn off audio</button>
+        </div>
+    </body>
+</html>

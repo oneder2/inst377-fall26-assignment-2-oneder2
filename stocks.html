@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Stocks Page</title>
+        
+        <link rel="stylesheet" type="text/css" href="nav/styles.css">
+        <link rel="stylesheet" type="text/css" href="stocks/styles.css">
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/annyang/2.6.1/annyang.min.js"></script>
+        <script src="/stocks/scripts.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+
+    
+    <body style="background-color: bisque;">
+        
+        <div type="bounding">
+            <h1>Stocks Page</h1>
+        </div>
+
+        <ul type="nav">
+            <li type="navOption">
+                <a class="navlink" href="home.html">Home</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="dogs.html">Dogs</a>
+            </li>
+            <li type="navOption">
+                <a class="navlink" href="stocks.html">Stocks</a>
+            </li>
+        </ul>
+
+        <form 
+            name="stockForm" 
+            onsubmit="getStocksAggregates()" 
+            target="iframe"
+            >
+            <h2>Please choose one of the following.</h2>
+
+            <div>
+                <label for="ticker">Ticket:</label>
+                <input id="ticker" name=""ticker type="text" required>
+
+                <label for="choice">Time Range:</label>
+                <select id="choice" name="choice" required>
+                    <option value="30">30</option>
+                    <option value="60">60</option>
+                    <option value="90">90</option>
+                </select>
+            </div>
+
+            <input type="submit" class="button-34" value="Submit"></input>
+        </form>
+
+        <div style="width: 800px; height: 400px;">
+            <canvas id="stockChart"></canvas>
+        </div>
+
+        <div type="bounding">
+            <p>This is a footer, let it be some phycologistic: The more u know, the less u fear.</p>
+            <button onclick="annyang.start();">turn on audio</button>
+            <button onclick="annyang.abort();">turn off audio</button>
+        </div>
+
+        <iframe id="iframe" name="iframe" style="display:none;"></iframe>
+    </body>
+</html>

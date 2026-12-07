@@ -1,0 +1,46 @@
+body {
+    font-family: projectFont;
+}
+
+div[type=bounding] {
+    text-align: center;
+
+    background-color: rgb(170, 170, 170);
+    color: white;
+
+    margin: 5pt;
+    padding: 5pt;
+
+    width: 100%;
+}
+
+
+ul[type=nav] a {
+    background-color:cornflowerblue;
+    color:white;
+    margin: 5pt;
+    padding: 10pt;
+    padding-left: 5%;
+    width: 100%;
+    list-style-type:none;
+}
+
+li[type=navOption] {
+    color: black;
+    margin: 5pt;
+    padding: 5pt;
+    display:inline;
+}
+
+.navlink {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.navlink:hover {
+    color: black;
+    display:inline;
+}
+
+
+
