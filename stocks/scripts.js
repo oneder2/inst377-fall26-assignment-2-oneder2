@@ -34,15 +34,35 @@ async function getStocksAggregates() {
     return target;
 }
 
-function drawGraph(){
-    var stockData = getStocksAggregates();
+async function drawGraph(){
+    const stockData = await getStocksAggregates();
 
-    const labels = stockData.results.map(stock =>
-        new Date(stock.t).toLocaleDateString()
+    // New trick: here stock just like "for i in range(10)", the i, iterrated element.
+    // We process the results, process them my same method, just like the map()
+    // in python when we do LeetCode problems.
+    const labels = stockData.results.map(
+        stock => new Date(stock.t).toLocaleDateString()
     );
 
     const closingPrices = stockData.results.map(stock => stock.c);
 
-    
+    new Chart(
+        document.getElementById("stockChart"),
+        {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: `${stockData.ticker} Closing Price`,
+                        data: closingPrices,
+                        fill: false,
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }
+                ]
+            }
+        }
+    );
 }
 
