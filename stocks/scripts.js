@@ -9,7 +9,7 @@ function format(date) {
 
 async function getStocksAggregates(
     span,
-    stocksTicker  = document.getElementById("ticker").value.trim().toUpperCase()) {    
+    stocksTicker) {    
     var today = new Date();
     var target_date = new Date(today);
     target_date.setDate(today.getDate() - span);
@@ -34,8 +34,11 @@ async function getStocksAggregates(
     return target;
 }
 
-async function drawGraph(span = document.forms["stockForm"]["choice"].value){
-    const stockData = await getStocksAggregates(span);
+async function drawGraph(
+        span = document.forms["stockForm"]["choice"].value,
+        stocksTicker = document.getElementById("ticker").value.trim().toUpperCase()
+    ){
+    const stockData = await getStocksAggregates(span, stocksTicker);
     
     // New trick: here stock just like "for i in range(10)", the i, iterrated element.
     // We process the results, process them my same method, just like the map()

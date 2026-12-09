@@ -80,7 +80,7 @@ async function getIdByName(name){
     const breeds = data["data"];
 
     for (const breed of breeds){
-        if (breed.attributes.name == name){
+        if (breed.attributes.name.toLowerCase() == name.toLowerCase()){
             return breed.id;
         }
     }
@@ -109,10 +109,10 @@ const swiper = new Swiper('.swiper', {
 });
 
 const commands = {
-    'Load Dog Breed *name': (name) => {
+    'Load Dog Breed *name': async (name) => {
         const target = name.trim().toLowerCase();
         console.log(`Looking breed: ${target}`); 
-        showDogInfo(getIdByName(name));
+        showDogInfo(await getIdByName(target));
     }
 };
 
