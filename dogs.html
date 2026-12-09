@@ -63,14 +63,28 @@
             
         <!-- Denamic info area -->
         <ul id="info_container">
-            <li id="name"></li>
+            <!-- <li id="name"></li>
             <li id="description"></li>
             <li id="min_life"></li>
-            <li id="max_life"></li>
+            <li id="max_life"></li> -->
         </ul>
 
         <div type="bounding">
-            <p>This is a footer, let it be some phycologistic: The more u know, the less u fear.</p>
+            <h3>General audio commands: </h3>
+            <ul>
+                <li>"Hello": The website will response you!</li>
+                <li>"Navigate to [page_name]": The website will navigate you to the page! 
+                    name options: home, dogs, stocks
+                </li>
+                <li>"Change the color to [color]": The site background will 
+                    turn to the color you ordered want! eg: red, blue, green, etc.
+                </li>
+            </ul>
+            <h3>Special commands: </h3>
+            <p>
+                "Load Dog Breed [name]": Show the dog information according to the name you called!
+                eg: American Foxhound, American English Coonhound, Akita, and so on!
+            </p>
             <button onclick="annyang.start();">turn on audio</button>
             <button onclick="annyang.abort();">turn off audio</button>
         </div>

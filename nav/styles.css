@@ -16,7 +16,6 @@ div[type=bounding] {
 
 
 ul[type=nav] a {
-    background-color:cornflowerblue;
     color:white;
     margin: 5pt;
     padding: 10pt;
@@ -30,6 +29,11 @@ li[type=navOption] {
     margin: 5pt;
     padding: 5pt;
     display:inline;
+    background-color:cornflowerblue;
+}
+
+li[type=navOption]:hover {
+    background-color:blue;
 }
 
 .navlink {

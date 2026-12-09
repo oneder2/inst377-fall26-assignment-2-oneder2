@@ -7,9 +7,9 @@ function format(date) {
     return `${year}-${month}-${day}`
 }
 
-async function getStocksAggregates(span) {
-    var stocksTicker = document.getElementById("ticker").value.trim().toUpperCase();
-    
+async function getStocksAggregates(
+    span,
+    stocksTicker  = document.getElementById("ticker").value.trim().toUpperCase()) {    
     var today = new Date();
     var target_date = new Date(today);
     target_date.setDate(today.getDate() - span);
@@ -94,11 +94,32 @@ async function topFiveOnReddit(){
         tr.appendChild(td_comment_count);
 
         const td_sentiment = document.createElement("td");
-        td_sentiment.textContent = result.bullish > 1;
+        const img = document.createElement('img');
+        if (result.upvotes > 1){
+            img.src = './public/upvote.svg';
+        }
+        else{
+            img.src = './public/downvote.svg';
+        }
+        img.height = 25
+        img.width = 25
+        td_sentiment.appendChild(img);
         tr.appendChild(td_sentiment);
 
         table.appendChild(tr)
     }
 }
+
+const commands = {
+    'Lookup *stock': (stock) => {
+        const target = stock.trim().toUpperCase();
+        console.log(`Lookup the stock: ${target}`); 
+        drawGraph(30, target);
+    }
+};
+
+// Add our commands to annyang
+annyang.addCommands(commands);
+
 
 topFiveOnReddit()

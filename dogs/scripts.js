@@ -49,6 +49,25 @@ async function showDogInfo(dog_id){
     const data = await res.json();
     const detail = data["data"];
     
+    const info_container = document.getElementById("info_container")
+    if (info_container.children.length == 0){
+        const name = document.createElement("li");
+        name.id = "name";
+        info_container.appendChild(name);
+
+        const description = document.createElement("li");
+        description.id = "description";
+        info_container.appendChild(description);
+
+        const min_life = document.createElement("li");
+        min_life.id = "min_life";
+        info_container.appendChild(min_life);
+        
+        const max_life = document.createElement("li");
+        max_life.id = "max_life";
+        info_container.appendChild(max_life);
+    }
+
     document.getElementById("name").textContent = detail["attributes"]["name"];
     document.getElementById("description").textContent = detail["attributes"]["description"];
     document.getElementById("min_life").textContent = detail["attributes"]["life"]["min"];
@@ -88,6 +107,18 @@ const swiper = new Swiper('.swiper', {
     el: '.swiper-scrollbar',
   },
 });
+
+const commands = {
+    'Load Dog Breed *name': (name) => {
+        const target = name.trim().toLowerCase();
+        console.log(`Looking breed: ${target}`); 
+        showDogInfo(getIdByName(name));
+    }
+};
+
+// Add our commands to annyang
+annyang.addCommands(commands);
+
 
 loadRandomDogImages();
 listDogBreeds();
