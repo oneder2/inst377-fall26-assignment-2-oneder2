@@ -116,8 +116,10 @@ async function topFiveOnReddit(){
 const commands = {
     'Lookup *stock': (stock) => {
         const target = stock.trim().toUpperCase();
-        console.log(`Lookup the stock: ${target}`); 
+        document.getElementById("ticker").value = target;
+        
         drawGraph(30, target);
+        console.log(`Lookup the stock: ${target}`); 
     }
 };
 
